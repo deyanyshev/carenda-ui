@@ -1,0 +1,67 @@
+<div class="register-container">
+  <form class="register-form" #registerForm="ngForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-header">
+      <h1>Регистрация</h1>
+      <p>Создайте аккаунт для аренды</p>
+    </div>
+
+    <div class="input-group">
+      <input 
+        type="text" 
+        [(ngModel)]="user.login"
+        name="login"
+        placeholder="Логин"
+        class="form-input"
+        required
+        #login="ngModel"
+      >
+      <div class="error-hint" *ngIf="login.invalid && login.touched">
+        Введите логин
+      </div>
+    </div>
+
+    <div class="input-group">
+      <input 
+        type="password" 
+        [(ngModel)]="user.password"
+        name="password"
+        placeholder="Пароль"
+        class="form-input"
+        required
+        #password="ngModel"
+      >
+      <div class="error-hint" *ngIf="password.invalid && password.touched">
+        Введите пароль
+      </div>
+    </div>
+
+    <div class="input-group">
+      <input 
+        type="tel" 
+        [(ngModel)]="user.phone"
+        name="phone"
+        placeholder="Телефон"
+        class="form-input"
+        required
+        #phone="ngModel"
+      >
+      <div class="error-hint" *ngIf="phone.invalid && phone.touched">
+        Введите номер телефона
+      </div>
+    </div>
+
+    <button 
+      type="submit" 
+      class="submit-btn" 
+      [disabled]="registerForm.invalid"
+    >
+      Зарегистрироваться
+    </button>
+
+    <div class="login-link">
+      Уже есть аккаунт? <a href="/users/auth">Войти</a>
+    </div>
+
+  </form>
+</div>

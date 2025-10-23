@@ -1,0 +1,98 @@
+<div class="vehicle-container">
+  <header class="home-header">
+    <div class="header-actions">
+      <button class="back-btn" (click)="goBack()">← Назад</button>
+    </div>
+    <div class="header-content">
+      <h1>Аренда авто и мотоциклов</h1>
+      <p>Детали транспорта</p>
+    </div>
+    <div class="user-actions">
+      <button class="profile-btn" *ngIf="user_id" (click)="goToProfile()">Мой профиль</button>
+      <button class="profile-btn" *ngIf="!user_id" (click)="goAuth()">Войти</button>
+    </div>
+  </header>
+
+  <div class="vehicle-details">
+    <div class="vehicle-main">
+      <div class="vehicle-gallery">
+        <img [src]="url + transport.img" [alt]="transport.brand + ' ' + transport.model" class="main-image">
+      </div>
+      
+      <div class="vehicle-info">
+        <div class="vehicle-header">
+          <h1>{{ transport.brand }} {{ transport.model }}</h1>
+          <div class="vehicle-type-badge" [class.moto]="transport.bike_type">
+            {{ transport.bike_type ? 'Мотоцикл' : 'Автомобиль' }}
+          </div>
+        </div>
+        
+        <p class="vehicle-year">Год выпуска: {{ transport.yer }}</p>
+        
+        <div class="price-section">
+          <div class="price">{{ transport.price_per_hour }} ₽/час</div>
+          <div class="availability" [class.available]="transport.is_available">
+            {{ transport.is_available ? 'Доступно для аренды' : 'В настоящее время занято' }}
+          </div>
+        </div>
+
+        <div class="specs-section">
+          <h3>Характеристики</h3>
+          <div class="specs-grid">
+            <div class="spec-item">
+              <span class="spec-label">Тип:</span>
+              <span class="spec-value">{{ transport.bike_type || 'Легковой автомобиль' }}</span>
+            </div>
+            
+            <div class="spec-item" *ngIf="transport.seats">
+              <span class="spec-label">Количество мест:</span>
+              <span class="spec-value">{{ transport.seats }}</span>
+            </div>
+            
+            <div class="spec-item" *ngIf="transport.transmission">
+              <span class="spec-label">Коробка передач:</span>
+              <span class="spec-value">{{ transport.transmission }}</span>
+            </div>
+            
+            <div class="spec-item" *ngIf="transport.engine_volume">
+              <span class="spec-label">Объем двигателя:</span>
+              <span class="spec-value">{{ transport.engine_volume }} cc</span>
+            </div>
+            
+            <div class="spec-item" *ngIf="transport.has_helmet">
+              <span class="spec-label">Комплектация:</span>
+              <span class="spec-value">Включен шлем</span>
+            </div>
+          </div>
+        </div>
+
+        <button 
+          class="rent-btn large"
+          (click)="startRent()"
+          [disabled]="!transport.is_available"
+        >
+          {{ transport.is_available ? 'Арендовать сейчас' : 'Недоступно для аренды' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="additional-info">
+      <div class="info-card">
+        <h3>Условия аренды</h3>
+        <ul>
+          <li>Минимальное время аренды - 2 часа</li>
+          <li>Залог - 5000 ₽</li>
+          <li>Топливо оплачивается отдельно</li>
+          <li>Возврат в том же состоянии</li>
+        </ul>
+      </div>
+      
+      <div class="info-card">
+        <h3>Контакты</h3>
+        <p>📞 +7 (999) 123-45-67</p>
+        <p>📍 г. Москва, ул. Примерная, 123</p>
+        <p>🕒 Ежедневно с 9:00 до 21:00</p>
+      </div>
+    </div>
+  </div>
+</div>
