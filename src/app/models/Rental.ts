@@ -1,5 +1,8 @@
+import { Transport } from "./Transport";
+
 export interface Rental {
     transport_type: string;
-    start_date: Date;
-    end_date?: Date;
+    transport: Transport;
+    start_time: Date;
+    end_time?: Date;
 }

@@ -19,31 +19,29 @@
     <button class="logout-btn" (click)="logout()">Выйти</button>
   </div>
 
-  <!-- Текущая поездка -->
-  <!-- <div class="current-ride-section" *ngIf="currentRide">
+  <div class="current-ride-section" *ngIf="user.current_rental">
     <h2>Текущая поездка</h2>
     <div class="current-ride-card">
       <div class="ride-info">
         <div class="vehicle-info">
-          <h3>{{ currentRide.vehicleName }}</h3>
-          <p>{{ currentRide.vehicleType }}</p>
+          <h3>{{ user.current_rental.transport_type }}</h3>
+          <p>{{ user.current_rental.transport.brand}} {{ user.current_rental.transport.model }}</p>
         </div>
         <div class="ride-details">
           <div class="detail">
             <span class="label">Начало:</span>
-            <span class="value">{{ currentRide.startTime | date:'dd.MM.yyyy HH:mm' }}</span>
+            <span class="value">{{ user.current_rental.start_time | date:'dd.MM.yyyy HH:mm' }}</span>
           </div>
           <div class="detail">
             <span class="label">Стоимость:</span>
-            <span class="value">{{ currentRide.cost }} ₽/час</span>
+            <span class="value">{{ user.current_rental.transport.price_per_hour }} ₽/час</span>
           </div>
         </div>
       </div>
-      <button class="stop-ride-btn" (click)="stopRide()">Завершить поездку</button>
+      <button class="stop-ride-btn" (click)="endRent()">Завершить поездку</button>
     </div>
-  </div> -->
+  </div>
 
-  <!-- История поездок -->
   <div class="ride-history-section">
     <h2>История поездок</h2>
     
@@ -55,8 +53,9 @@
       <div class="ride-card" *ngFor="let ride of user.rental_history">
         <div class="ride-header">
           <h3>{{ ride.transport_type }}</h3>
-          <span class="ride-status" [class.completed]="ride.end_date">
-            {{ ride.end_date ? 'Завершена' : 'Отменена' }}
+          <p>{{ ride.transport.brand}} {{ ride.transport.model }}</p>
+          <span class="ride-status" [class.completed]="ride.end_time">
+            {{ ride.end_time ? 'Завершена' : 'Отменена' }}
           </span>
         </div>
         
@@ -64,19 +63,19 @@
           <div class="detail-row">
             <div class="detail">
               <span class="label">Дата:</span>
-              <span class="value">{{ ride.start_date | date:'dd.MM.yyyy' }}</span>
+              <span class="value">{{ ride.start_time | date:'dd.MM.yyyy' }}</span>
             </div>
             <div class="detail">
               <span class="label">Длительность:</span>
-              <span class="value">{{ calculateDuration(ride.start_date, ride.end_date) }}</span>
+              <span class="value">{{ calculateDuration(ride.start_time, ride.end_time) }}</span>
             </div>
           </div>
           
           <div class="detail-row">
-            <!-- <div class="detail">
+            <div class="detail">
               <span class="label">Стоимость:</span>
-              <span class="value">{{ ride.totalCost }} ₽</span>
-            </div> -->
+              <span class="value">{{ calculatePrice(ride.start_time, ride.end_time, ride.transport.price_per_hour) }} ₽</span>
+            </div>
             <div class="detail">
               <span class="label">Тип:</span>
               <span class="value">{{ ride.transport_type }}</span>
@@ -84,7 +83,7 @@
           </div>
         </div>
         
-        <!-- <button class="repeat-ride-btn" (click)="repeatRide(ride)">Повторить</button> -->
+        <button class="repeat-ride-btn" (click)="repeatRide(ride.transport.id)">Повторить</button>
       </div>
     </div>
   </div>

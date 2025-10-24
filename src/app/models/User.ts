@@ -5,7 +5,7 @@ export interface User {
     login: string;
     password: string;
     phone: string;
-    current_rental?: Rental[];
+    current_rental?: Rental;
     rental_history?: Rental[];
 }
 

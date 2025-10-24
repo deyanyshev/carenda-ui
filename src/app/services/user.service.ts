@@ -24,5 +24,9 @@ export class UserService {
     getUser(id: number | string): Observable<User> {
         return this.http.get<User>(this.url + "/users/" + id);
     }
+
+    endRent(user_id: number | string): Observable<any> {
+        return this.http.patch(`${this.url}/users/${user_id}/return`, {}, {headers: defaultHeader});
+    }
     
 }

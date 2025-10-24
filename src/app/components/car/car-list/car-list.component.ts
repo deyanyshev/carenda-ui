@@ -32,7 +32,14 @@ export class CarListComponent {
     if (!user_id) {
       location.href = "/users/auth"
     } else {
-
+      this.transportService.rent(id, user_id).subscribe({
+        next: () => {
+          this.goToProfile();
+        },
+        error: () => {
+          alert("Не удалось арендовать!");
+        }
+      })
     }
   }
 
